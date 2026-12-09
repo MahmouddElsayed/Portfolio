@@ -125,12 +125,10 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
 dialog img{max-width:94vw;max-height:90vh;border-radius:8px;cursor:zoom-out}
 
 @media(max-width:820px){
- .hero::after{display:none}
+ .hero::after{background:rgba(10,15,29,.7)}
  .hero .wrap,.case{grid-template-columns:1fr}
  .portrait{order:-1;width:min(200px,55%);justify-self:start}
- .hero{min-height:0;flex-direction:column;align-items:stretch}
- .hero .wrap{padding-bottom:24px}
- #dots{position:relative;inset:auto;order:2;height:300px;opacity:.95;border-top:1px solid var(--line);background:rgba(17,26,46,.5)}
+ .hero{min-height:0}
 }
 @media(max-width:520px){.step{flex-direction:column;gap:12px}.facts div{grid-template-columns:64px 1fr}.site .wrap{padding-block:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -294,7 +292,7 @@ show(0);
 const c=$('#dots'),g=c.getContext('2d'),hero=$('.hero'),names=['Raw noise','Columns','Trend','Share','Insight'];
 let W,H,P=[],S=[],mx=-999,my=-999,run=false,N;
 function build(){
- const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
+ const d=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
  N=W<600?700:1800;const R=Math.random,make=f=>Array.from({length:N},(_,i)=>f(i)),base=H*.95,h=H*.45;
  const bars=[.3,.45,.38,.6,.52,.75,.9],line=[.15,.35,.28,.55,.48,.8,1];
  const w=document.createElement('canvas');w.width=W;w.height=H;const x=w.getContext('2d');
@@ -317,8 +315,8 @@ function frame(t){
 }
 build();frame(0);
 addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
-let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{build();frame(0)},150)}).observe(c);
-if(!calm)new IntersectionObserver(([e])=>{if(e.isIntersecting&&!run){run=true;requestAnimationFrame(frame)}else if(!e.isIntersecting)run=false}).observe(c);
+let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{build();frame(0)},150)}).observe(hero);
+if(!calm)new IntersectionObserver(([e])=>{if(e.isIntersecting&&!run){run=true;requestAnimationFrame(frame)}else if(!e.isIntersecting)run=false}).observe(hero);
 })();
 </script>
 </body>
